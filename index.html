@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رحلة البكالوريا | منصة التفوق</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+ --bg:#050a14;
+ --sidebar:#080f1e;
+ --panel:#101c30;
+ --card:#12213a;
+ --gold:#e9b94e;
+ --gold2:#ffd978;
+ --white:#f5f7fc;
+ --muted:#9ba9c0;
+ --border:#263a59;
+}
+
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+body{
+ background:var(--bg);
+ color:var(--white);
+ font-family:'Cairo',Tahoma,sans-serif;
+ min-height:100vh;
+}
+
+button{
+ font-family:inherit;
+ cursor:pointer;
+}
+
+/* TOP BAR */
+
+.topbar{
+ height:85px;
+ background:#080f1e;
+ border-bottom:1px solid var(--border);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 25px;
+ position:sticky;
+ top:0;
+ z-index:100;
+}
+
+.logo{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.logo-icon{
+ font-size:43px;
+}
+
+.logo h1{
+ color:var(--gold);
+ font-size:23px;
+ font-weight:900;
+}
+
+.logo p{
+ color:var(--muted);
+ font-size:11px;
+}
+
+.search{
+ width:35%;
+ position:relative;
+}
+
+.search input{
+ width:100%;
+ padding:13px 20px;
+ background:#0d192c;
+ border:1px solid var(--border);
+ border-radius:30px;
+ color:white;
+ outline:none;
+ font-family:inherit;
+}
+
+.search input:focus{
+ border-color:var(--gold);
+}
+
+.top-actions{
+ display:flex;
+ align-items:center;
+ gap:20px;
+}
+
+.points{
+ color:var(--gold);
+ font-weight:800;
+ background:#292313;
+ padding:9px 15px;
+ border-radius:12px;
+ border:1px solid #705a2c;
+}
+
+.profile{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ font-weight:bold;
+}
+
+.avatar{
+ width:38px;
+ height:38px;
+ background:#233654;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ font-size:22px;
+}
+
+/* LAYOUT */
+
+.layout{
+ display:flex;
+ min-height:calc(100vh - 85px);
+}
+
+/* SIDEBAR */
+
+.sidebar{
+ width:235px;
+ background:var(--sidebar);
+ border-left:1px solid var(--border);
+ padding:20px 12px;
+ flex-shrink:0;
+}
+
+.menu-title{
+ color:#687b99;
+ font-size:12px;
+ padding:12px;
+}
+
+.menu-item{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ padding:13px 15px;
+ margin-bottom:5px;
+ border-radius:12px;
+ color:#cbd5e5;
+ cursor:pointer;
+ transition:.2s;
+ font-size:14px;
+ font-weight:700;
+}
+
+.menu-item .icon{
+ font-size:21px;
+ width:27px;
+ text-align:center;
+}
+
+.menu-item:hover{
+ background:#182944;
+ color:var(--gold);
+}
+
+.menu-item.active{
+ background:linear-gradient(90deg,#8e6924,#e8bd57);
+ color:#101827;
+ box-shadow:0 4px 18px #d8a83c33;
+}
+
+.sidebar-bottom{
+ margin-top:25px;
+ padding:20px 10px;
+ text-align:center;
+ border:1px solid #8b6b2e;
+ border-radius:15px;
+ color:var(--gold);
+}
+
+.sidebar-bottom div{
+ font-size:30px;
+}
+
+/* MAIN */
+
+.main{
+ flex:1;
+ padding:24px;
+ max-width:1600px;
+ overflow:hidden;
+}
+
+/* HERO */
+
+.hero{
+ min-height:225px;
+ border:1px solid #705b36;
+ border-radius:19px;
+ padding:30px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ background:
+ radial-gradient(ellipse at 15% 50%,#274878 0%,transparent 55%),
+ linear-gradient(115deg,#0e1d36,#09152c 60%,#142c50);
+ position:relative;
+ overflow:hidden;
+}
+
+.hero:after{
+ content:"🎓";
+ position:absolute;
+ left:35px;
+ bottom:-25px;
+ font-size:125px;
+ opacity:.18;
+}
+
+.hero-content{
+ position:relative;
+ z-index:2;
+}
+
+.hero h2{
+ font-size:32px;
+ color:var(--gold2);
+ margin-bottom:10px;
+}
+
+.hero p{
+ color:#d4dced;
+ font-size:15px;
+ margin-bottom:20px;
+}
+
+.hero button{
+ background:linear-gradient(120deg,#dca93d,#ffe08a);
+ border:none;
+ padding:12px 27px;
+ border-radius:30px;
+ font-size:15px;
+ font-weight:900;
+ color:#172037;
+}
+
+.hero-symbol{
+ font-size:105px;
+ opacity:.8;
+ margin-left:40px;
+}
+
+/* STATISTICS */
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:15px;
+ margin:20px 0 28px;
+}
+
+.stat{
+ background:linear-gradient(120deg,#12233d,#0e1a2d);
+ border:1px solid var(--border);
+ border-radius:16px;
+ padding:18px;
+ display:flex;
+ align-items:center;
+ gap:14px;
+}
+
+.stat-icon{
+ font-size:32px;
+}
+
+.stat h3{
+ font-size:25px;
+ color:var(--gold);
+}
+
+.stat p{
+ font-size:12px;
+ color:var(--muted);
+}
+
+/* SECTION TITLE */
+
+.section-title{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:18px;
+}
+
+.section-title h2{
+ font-size:21px;
+ border-right:4px solid var(--gold);
+ padding-right:12px;
+}
+
+.section-title span{
+ color:var(--gold);
+ font-size:12px;
+}
+
+/* CARDS */
+
+.cards{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:16px;
+}
+
+.card{
+ background:linear-gradient(145deg,#172944,#0e1a2c);
+ border:1px solid #344967;
+ border-radius:16px;
+ padding:20px 12px;
+ min-height:135px;
+ text-align:center;
+ cursor:pointer;
+ transition:.25s;
+ position:relative;
+ overflow:hidden;
+}
+
+.card:before{
+ content:"";
+ position:absolute;
+ top:0;
+ right:0;
+ width:70px;
+ height:3px;
+ background:var(--gold);
+}
+
+.card:hover{
+ transform:translateY(-5px);
+ border-color:var(--gold);
+ box-shadow:0 8px 25px #0005;
+}
+
+.card .card-icon{
+ font-size:37px;
+ margin-bottom:7px;
+}
+
+.card h3{
+ font-size:16px;
+ color:white;
+ margin-bottom:5px;
+}
+
+.card p{
+ color:var(--muted);
+ font-size:11px;
+}
+
+.arrow{
+ position:absolute;
+ left:10px;
+ bottom:10px;
+ color:var(--gold);
+ font-size:20px;
+}
+
+/* LOWER SECTIONS */
+
+.lower{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:18px;
+ margin-top:25px;
+}
+
+.box{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:16px;
+ padding:20px;
+}
+
+.box h3{
+ color:var(--gold);
+ margin-bottom:17px;
+ font-size:17px;
+}
+
+.progress-bg{
+ height:9px;
+ background:#26354b;
+ border-radius:20px;
+ margin:12px 0;
+ overflow:hidden;
+}
+
+.progress-fill{
+ height:100%;
+ width:0%;
+ background:linear-gradient(90deg,#b88a31,#ffdf84);
+ border-radius:20px;
+}
+
+.box p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:2;
+}
+
+/* BOTTOM BANNER */
+
+.bottom-banner{
+ margin-top:22px;
+ padding:23px;
+ text-align:center;
+ border:1px solid #82652c;
+ border-radius:15px;
+ background:linear-gradient(90deg,#111e36,#1a3152,#111e36);
+}
+
+.bottom-banner h2{
+ color:var(--gold);
+ font-size:21px;
+}
+
+.bottom-banner p{
+ color:#cbd6e7;
+ font-size:13px;
+ margin-top:7px;
+}
+
+/* CONTENT PAGES */
+
+.page{
+ display:none;
+}
+
+.page.active{
+ display:block;
+}
+
+.page-content{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:18px;
+ padding:25px;
+ min-height:400px;
+}
+
+.page-content h2{
+ color:var(--gold);
+ margin-bottom:15px;
+}
+
+.page-content p{
+ color:var(--muted);
+ line-height:2;
+}
+
+.action-btn{
+ background:var(--gold);
+ color:#101827;
+ border:none;
+ padding:10px 20px;
+ border-radius:10px;
+ margin-top:15px;
+ font-weight:bold;
+}
+
+/* MOBILE */
+
+.mobile-menu{
+ display:none;
+ background:#152641;
+ color:var(--gold);
+ border:1px solid var(--border);
+ padding:8px 12px;
+ border-radius:9px;
+ font-size:20px;
+}
+
+@media(max-width:1050px){
+ .stats,.cards{
+  grid-template-columns:repeat(2,1fr);
+ }
+ .sidebar{
+  width:200px;
+ }
+}
+
+@media(max-width:750px){
+
+ .topbar{
+  height:70px;
+  padding:0 12px;
+ }
+
+ .logo h1{
+  font-size:17px;
+ }
+
+ .logo p{
+  font-size:9px;
+ }
+
+ .logo-icon{
+  font-size:30px;
+ }
+
+ .search{
+  display:none;
+ }
+
+ .top-actions{
+  gap:8px;
+ }
+
+ .points{
+  font-size:11px;
+  padding:7px;
+ }
+
+ .profile{
+  font-size:12px;
+ }
+
+ .mobile-menu{
+  display:block;
+ }
+
+ .layout{
+  display:block;
+ }
+
+ .sidebar{
+  display:none;
+  width:100%;
+  border-left:none;
+  border-bottom:1px solid var(--border);
+ }
+
+ .sidebar.open{
+  display:block;
+ }
+
+ .main{
+  padding:14px 10px;
+ }
+
+ .hero{
+  min-height:190px;
+  padding:20px;
+ }
+
+ .hero h2{
+  font-size:22px;
+ }
+
+ .hero p{
+  font-size:12px;
+ }
+
+ .hero-symbol{
+  font-size:55px;
+  margin:0;
+ }
+
+ .stats{
+  gap:9px;
+ }
+
+ .stat{
+  padding:12px 8px;
+  gap:8px;
+ }
+
+ .stat-icon{
+  font-size:24px;
+ }
+
+ .stat h3{
+  font-size:20px;
+ }
+
+ .stat p{
+  font-size:10px;
+ }
+
+ .cards{
+  gap:10px;
+ }
+
+ .card{
+  padding:16px 5px;
+  min-height:120px;
+ }
+
+ .card h3{
+  font-size:13px;
+ }
+
+ .card p{
+  font-size:10px;
+ }
+
+ .lower{
+  grid-template-columns:1fr;
+ }
+
+ .bottom-banner h2{
+  font-size:16px;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="topbar">
+
+ <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+
+ <div class="logo">
+  <div class="logo-icon">🎓</div>
+  <div>
+   <h1>رحلة البكالوريا</h1>
+   <p>رحلتك نحو التفوق تبدأ من هنا</p>
+  </div>
+ </div>
+
+ <div class="search">
+  <input id="searchInput"
+   placeholder="🔍 ابحث في المنصة..."
+   oninput="searchCards()">
+ </div>
+
+ <div class="top-actions">
+  <div>🔔</div>
+  <div class="points">⭐ 0 JP</div>
+  <div class="profile">
+   <span>عمر</span>
+   <div class="avatar">👤</div>
+  </div>
+ </div>
+
+</header>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+ <div class="menu-title">القائمة الرئيسية</div>
+
+ <div class="menu-item active" onclick="showPage('home',this)">
+  <span class="icon">🏠</span> الرئيسية
+ </div>
+
+ <div class="menu-item" onclick="showPage('library',this)">
+  <span class="icon">📚</span> المكتبة
+ </div>
+
+ <div class="menu-item" onclick="showPage('exams',this)">
+  <span class="icon">📝</span> الامتحانات
+ </div>
+
+ <div class="menu-item" onclick="showPage('ai',this)">
+  <span class="icon">🤖</span> مساعد AI
+ </div>
+
+ <div class="menu-item" onclick="showPage('chat',this)">
+  <span class="icon">💬</span> المحادثات
+ </div>
+
+ <div class="menu-item" onclick="showPage('rooms',this)">
+  <span class="icon">👥</span> غرف المذاكرة
+ </div>
+
+ <div class="menu-title">تطوير مستواك</div>
+
+ <div class="menu-item" onclick="showPage('time',this)">
+  <span class="icon">⏱️</span> تنظيم الوقت
+ </div>
+
+ <div class="menu-item" onclick="showPage('rewards',this)">
+  <span class="icon">🎁</span> المكافآت
+ </div>
+
+ <div class="menu-item" onclick="showPage('leaders',this)">
+  <span class="icon">🏆</span> المتصدرون
+ </div>
+
+ <div class="menu-item" onclick="showPage('settings',this)">
+  <span class="icon">⚙️</span> الإعدادات
+ </div>
+
+ <div class="sidebar-bottom">
+  <div>👑</div>
+  <h3>معاً نحو القمة</h3>
+  <p>رحلة البكالوريا</p>
+ </div>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+<!-- HOME PAGE -->
+
+<section class="page active" id="home">
+
+ <div class="hero">
+
+  <div class="hero-content">
+   <h2>أهلاً بك في رحلة البكالوريا ⭐</h2>
+   <p>ابدأ رحلتك التعليمية وحقق أهدافك خطوة بخطوة.</p>
+   <button onclick="showPage('library')">
+    🚀 لنحقق معاً التفوق
+   </button>
+  </div>
+
+  <div class="hero-symbol">🏆</div>
+
+ </div>
+
+ <!-- STATS -->
+
+ <div class="stats">
+
+  <div class="stat">
+   <div class="stat-icon">📅</div>
+   <div>
+    <h3>0</h3>
+    <p>الأيام المتبقية للامتحانات</p>
+   </div>
+  </div>
+
+  <div class="stat">
+   <div class="stat-icon">📊</div>
+   <div>
+    <h3>0%</h3>
+    <p>معدل الإنجاز</p>
+   </div>
+  </div>
+
+  <div class="stat">
+   <div class="stat-icon">⭐</div>
+   <div>
+    <h3>0</h3>
+    <p>رصيدك من النقاط</p>
+   </div>
+  </div>
+
+  <div class="stat">
+   <div class="stat-icon">🏅</div>
+   <div>
+    <h3>--</h3>
+    <p>ترتيبك بين المتصدرين</p>
+   </div>
+  </div>
+
+ </div>
+
+ <!-- FEATURES -->
+
+ <div class="section-title">
+  <h2>أقسام المنصة</h2>
+  <span>رحلتك تبدأ هنا</span>
+ </div>
+
+ <div class="cards" id="featureCards">
+
+  <div class="card" onclick="showPage('library')">
+   <div class="card-icon">📚</div>
+   <h3>المكتبة</h3>
+   <p>أقوى الكتب والملازم</p>
+   <span class="arrow">‹</span>
+  </div>
+
+  <div class="card" onclick="showPage('exams')">
+   <div class="card-icon">📝</div>
+   <h3>الامتحانات</h3>
+   <p>اختبر نفسك في أي وقت</p>
+   <span class="arrow">‹</span>
+  </div>
+
+  <div class="card" onclick="showPage('ai')">
+   <div class="card-icon">🤖</div>
+   <h3>مساعد AI</h3>
+   <p>اسأل واكتشف مع الذكاء الاصطناعي</p>
+   <span class="arrow">‹</span>
+  </div>
+
+  <div class="card" onclick="showPage('chat')">
+   <div class="card-icon">💬</div>
+   <h3>المحادثات</h3>
+   <p>تواصل مع أصدقائك ومعلميك</p>
+   <span class="arrow">‹</span>
+  </div>
+
+  <div class="card" onclick="showPage('rooms')">
+   <div class="card-icon">👥</div>
+   <h3>غرف المذاكرة</h3>
+   <p>ذاكر مع زملائك في غرف تفاعلية</p>
+   <span class="arrow">‹</span>
+  </div>
+
+  <div class="card" onclick="showPage('time')">
+   <div class="card-icon">⏱️</div>
+   <h3>تنظيم الوقت</h3>
+   <p>خطط وقتك وحقق أهدافك</p>
+   <span class="arrow">‹</span>
+  </div>
+
+  <div class="card" onclick="showPage('rewards')">
+   <div class="card-icon">🎁</div>
+   <h3>المكافآت</h3>
+   <p>اجمع النقاط واحصل على المكافآت</p>
+   <span class="arrow">‹</span>
+  </div>
+
+  <div class="card" onclick="showPage('leaders')">
+   <div class="card-icon">🏆</div>
+   <h3>المتصدرون</h3>
+   <p>تعرف على أفضل الطلاب</p>
+   <span class="arrow">‹</span>
+  </div>
+
+ </div>
+
+ <!-- LOWER -->
+
+ <div class="lower">
+
+  <div class="box">
+   <h3>📈 تقدمك الدراسي</h3>
+   <p>نسبة إنجاز رحلتك التعليمية</p>
+   <div class="progress-bg">
+    <div class="progress-fill"></div>
+   </div>
+   <p>ابدأ المذاكرة لتسجيل تقدمك.</p>
+  </div>
+
+  <div class="box">
+   <h3>🎯 هدف اليوم</h3>
+   <p>ابدأ بتنظيم يومك الدراسي.</p>
+   <p>كل خطوة صغيرة تقربك من النجاح.</p>
+  </div>
+
+ </div>
+
+ <div class="bottom-banner">
+  <h2>⭐ كل خطوة صغيرة تقربك من حلمك الكبير ⭐</h2>
+  <p>رحلة البكالوريا .. معك في كل خطوة</p>
+ </div>
+
+</section>
+
+<!-- OTHER PAGES -->
+
+<section class="page" id="library">
+ <div class="page-content">
+  <h2>📚 المكتبة التعليمية</h2>
+  <p>هنا ستجد الكتب والملازم والملفات التعليمية الخاصة بكل مادة.</p>
+  <p>سيتم إضافة الكتب وإمكانية فتح ملفات PDF وتنزيلها بعد ربط قاعدة البيانات.</p>
+ </div>
+</section>
+
+<section class="page" id="exams">
+ <div class="page-content">
+  <h2>📝 الامتحانات الإلكترونية</h2>
+  <p>اختبر مستواك من خلال امتحانات تفاعلية مع تصحيح تلقائي ونتائج محفوظة.</p>
+  <p>سيتم ربط بنك الأسئلة ونظام توقيت الامتحانات قريباً.</p>
+ </div>
+</section>
+
+<section class="page" id="ai">
+ <div class="page-content">
+  <h2>🤖 مساعد الذكاء الاصطناعي</h2>
+  <p>مساعدك التعليمي الذي يشرح الدروس ويجيب عن أسئلتك ويساعدك على فهم أخطائك.</p>
+  <p>سيتم ربط نموذج AI حقيقي من خلال خادم آمن.</p>
+ </div>
+</section>
+
+<section class="page" id="chat">
+ <div class="page-content">
+  <h2>💬 المحادثات</h2>
+  <p>مساحة للتواصل مع الطلاب والمعلمين وإرسال الرسائل.</p>
+  <p>سيتم تشغيل المحادثات الفورية بعد ربط قاعدة البيانات.</p>
+ </div>
+</section>
+
+<section class="page" id="rooms">
+ <div class="page-content">
+  <h2>👥 غرف المذاكرة</h2>
+  <p>انضم إلى غرف المذاكرة الجماعية وشارك زملاءك رحلة التفوق.</p>
+  <p>سيتم إضافة الغرف الحية وإمكانية إنشاء غرفة جديدة.</p>
+ </div>
+</section>
+
+<section class="page" id="time">
+ <div class="page-content">
+  <h2>⏱️ تنظيم الوقت</h2>
+  <p>نظام لتنظيم جلسات المذاكرة باستخدام تقنية بومودورو.</p>
+  <p>سيتم إضافة الجداول والتنبيهات وحفظ أوقات الدراسة.</p>
+ </div>
+</section>
+
+<section class="page" id="rewards">
+ <div class="page-content">
+  <h2>🎁 المكافآت</h2>
+  <p>اجمع نقاطك من خلال المذاكرة والإنجازات اليومية.</p>
+  <p>ستتوفر المكافآت وسجل النقاط بعد إنشاء نظام الحسابات.</p>
+ </div>
+</section>
+
+<section class="page" id="leaders">
+ <div class="page-content">
+  <h2>🏆 لوحة المتصدرين</h2>
+  <p>تعرف على الطلاب الأكثر إنجازاً وتقدماً في رحلتهم التعليمية.</p>
+  <p>سيتم عرض الترتيب الحقيقي بعد ربط حسابات الطلاب.</p>
+ </div>
+</section>
+
+<section class="page" id="settings">
+ <div class="page-content">
+  <h2>⚙️ الإعدادات</h2>
+  <p>إعدادات الحساب والإشعارات والمظهر والخصوصية.</p>
+  <p>سيتم تفعيل إعدادات الحساب بعد إضافة نظام تسجيل الدخول.</p>
+ </div>
+</section>
+
+</main>
+</div>
+
+<script>
+
+// التنقل بين الصفحات
+
+function showPage(page,element){
+
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.remove('active');
+ });
+
+ const target=document.getElementById(page);
+
+ if(target){
+  target.classList.add('active');
+ }
+
+ document.querySelectorAll('.menu-item').forEach(item=>{
+  item.classList.remove('active');
+ });
+
+ if(element){
+  element.classList.add('active');
+ }else{
+  const items=document.querySelectorAll('.menu-item');
+  items.forEach(item=>{
+   if(item.getAttribute('onclick')?.includes("'"+page+"'")){
+    item.classList.add('active');
+   }
+  });
+ }
+
+ document.getElementById('sidebar').classList.remove('open');
+
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// قائمة الموبايل
+
+function toggleMenu(){
+ document.getElementById('sidebar').classList.toggle('open');
+}
+
+// البحث في الأقسام
+
+function searchCards(){
+
+ const query=document.getElementById('searchInput')
+ .value.trim().toLowerCase();
+
+ const cards=document.querySelectorAll('#featureCards .card');
+
+ cards.forEach(card=>{
+
+  const text=card.innerText.toLowerCase();
+
+  card.style.display=text.includes(query)?'block':'none';
+
+ });
+
+}
+
+</script>
+
+</body>
+  </html>
